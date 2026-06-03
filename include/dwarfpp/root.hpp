@@ -387,7 +387,7 @@ namespace dwarf
 			{ return equivalence_class_of; }
 		protected:
 			map<Dwarf_Off, opt<uint32_t> > type_summary_code_cache;
-			opt<Dwarf_Off> synthetic_cu; // new DIEs added by clients get put in this 'fake' CU
+			opt<unique_ptr<iterator_base>> synthetic_cu; // new DIEs added by clients get put in this 'fake' CU
 
 			multimap<string, Dwarf_Off> visible_named_grandchildren_cache;
 			bool visible_named_grandchildren_is_complete;

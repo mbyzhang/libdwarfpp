@@ -652,7 +652,9 @@ namespace dwarf
 		{
 			if (this->synthetic_cu)
 			{
-				return find(*this->synthetic_cu).as_a<compile_unit_die>();
+				// root_die::find is very slow. Can we cache the iterator
+				// instead of the offset?
+				return this->synthetic_cu.get()->as_a<compile_unit_die>();
 			}
 			
 			auto created = make_new(begin(), DW_TAG_compile_unit);
@@ -664,7 +666,7 @@ namespace dwarf
 			encap::attribute_value v_name(std::string("dwarfpp.synthetic"));
 			attrs.insert(make_pair(DW_AT_name, v_name));
 			
-			this->synthetic_cu = created.offset_here();
+			this->synthetic_cu = std::unique_ptr<iterator_base>(new iterator_base(created));
 			iterator_df<compile_unit_die> created_cu = created.as_a<compile_unit_die>();
 			return created_cu;
 		}

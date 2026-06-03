@@ -4223,7 +4223,11 @@ namespace dwarf
 						if (found_type == attrs.end()) goto out;
 						else
 						{
-							iterator_df<type_die> t = r.find(found_type->second.get_ref().off);
+							// This is very slow for metavector. Why do we need
+							// to call the expensive find? if we don't need the
+							// depth information, can't we just construct a Die
+							// out of root_die and offset?
+							iterator_df<type_die> t = r.pos(found_type->second.get_ref().off);
 							auto calculated_byte_size = t->calculate_byte_size();
 							// VLAs won't tell us how big they are
 							if (!calculated_byte_size) goto out;

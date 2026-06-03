@@ -674,7 +674,7 @@ namespace dwarf
 				//   ^-- might be END
 				
 				// we ALWAYS enqueue the first child if there is one
-				if (first_child != iterator_base::END) m_queue.push_back(first_child);
+				if (first_child != iterator_base::END) m_queue.push_back(std::move(first_child));
 				
 				if (get_root().move_to_next_sibling(this->base_reference()))
 				{
@@ -699,7 +699,7 @@ namespace dwarf
 				auto first_child = get_root().first_child(this->base_reference()); 
 				//   ^-- might be END
 				// we ALWAYS enqueue the first child if there is one
-				if (first_child != iterator_base::END) m_queue.push_back(first_child);
+				if (first_child != iterator_base::END) m_queue.push_back(std::move(first_child));
 				// no more siblings; use the queue
 				if (m_queue.size() > 0)
 				{
@@ -726,7 +726,7 @@ namespace dwarf
 				}
 				else if (m_queue.size() > 0)
 				{
-					this->base_reference() = m_queue.front(); m_queue.pop_front();
+					this->base_reference() = std::move(m_queue.front()); m_queue.pop_front();
 					assert(!is_real_die_position() || offset_here() > 0);
 				}
 				else
